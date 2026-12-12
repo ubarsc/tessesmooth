@@ -1,5 +1,5 @@
 # Tessesmooth
-Tessesmooth is a program for smoothing polygon files such that that the boundaries between
+Tessesmooth is a program for smoothing polygon files such that the boundaries between
 adjacent polygons will be smoothed in the same way. This means that if there are no
 gaps or overlaps in the input, there will be none in the output.
 
