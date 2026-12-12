@@ -31,7 +31,8 @@ def getCmdargs():
         the 'taubin_smooth' function from the 'shapelysmooth' package to do the smoothing.
         """)
     p.add_argument("--infile", help="Input polygon vector file to be smoothed")
-    p.add_argument("--outfile", help="Output smoothed polygon vector file")
+    p.add_argument("--outfile", help=("Output smoothed polygon vector file. " +
+        "Currently must be a GPKG file (extension '.gpkg')"))
     p.add_argument("--numiter", type=int, default=2,
         help="Number of smoothing iterations (default=%(default)s)")
     p.add_argument("--strength", type=float, default=0.4,
