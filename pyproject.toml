@@ -1,0 +1,26 @@
+# The installation requires pip>=23.0. If not, it will fail in rather
+# cryptic ways (depending exactly what options are used).
+#
+
+[build-system]
+requires = ["setuptools>=77.0.3", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tessesmooth"
+dynamic = ["version"]
+authors = [
+    {name = "Neil Flood"}
+]
+description = "Smooth contiguous polygons without creating new gaps or overlaps"
+readme = "README.md"
+license = "MIT"
+
+[project.scripts]
+tessesmooth = "tessesmooth:main"
+
+[tool.setuptools.dynamic]
+version = {attr = "tessesmooth.__version__"}
+
+[project.urls]
+Repository = "https://github.com/ubarsc/tessesmooth.git"
