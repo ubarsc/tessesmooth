@@ -28,8 +28,14 @@ tessesmooth --infile segments.gpkg --outfile smoothsegments.gpkg
 ## Dependencies
 This program is written in Python, and requires the following packages to be installed
 
-  * GDAL/OGR, including its Python bindings. It is recommended that this be installed using a package manager such as `conda`, or similar.
-  * shapelysmooth. This can be installed from PyPI, using `pip`, or from `conda-forge` using `conda`.
+  * GDAL/OGR, including its Python bindings. It is recommended that this be installed using a
+    package manager such as `conda`, or similar.
+  * shapelysmooth. This requires binary libraries, including for the shapely package, so it
+    is recommended that it be installed using the same package manager as used for GDAL/OGR
+    (e.g. use `conda` to install from the `conda-forge` channel).
+
+It is strongly recommended that these be installed in a specific environment (e.g. venv, conda env)
+before attempting to install tessesmooth.
 
 ## Download/Installation
 The software can be installed directly from the repository, with something like the following (substituting the lastest version number)
