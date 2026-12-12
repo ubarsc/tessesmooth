@@ -18,7 +18,10 @@ In mathematics, a tesselation (in 2 dimensions) is a covering of the plane with 
 The name `tessesmooth` is a [portmanteau word](https://en.wikipedia.org/wiki/Portmanteau), describing what the program does.
 
 ## File Formats
-The input and output files are read/written using GDAL/OGR. Reading the input files makes heavy use of spatial indexing, in order to efficiently find neighbouring polygons, so performance on large files may suffer if the input file does not include a spatial index. The GeoPackage format (GPKG) is highly recommended.
+The input and output vector files are read/written using GDAL/OGR. Reading the input files makes
+heavy use of spatial indexing, in order to efficiently find neighbouring polygons, so performance
+on large files may suffer if the input file does not include a spatial index. The GeoPackage format
+(GPKG) is highly recommended. If no spatial index is found, a warning is printed to stdout.
 
 Currently the program only writes GPKG outputs, but I might make this selectable if there is interest.
 
@@ -36,7 +39,7 @@ This program is written in Python, and requires the following packages to be ins
     package manager such as `conda`, or similar.
   * shapelysmooth. This requires binary libraries, including for the shapely package, so it
     is recommended that it be installed using the same package manager as used for GDAL/OGR
-    (e.g. use `conda` to install from the `conda-forge` channel).
+    (e.g. use `conda` to install from the `conda-forge` channel) to ensure binary compatibility.
 
 It is strongly recommended that these be installed in a specific environment (e.g. venv, conda env)
 before attempting to install tessesmooth.
