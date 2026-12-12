@@ -11,8 +11,6 @@ import ast
 
 from osgeo import ogr
 import shapely.wkb
-import shapely.plotting
-from matplotlib import pyplot       # noqa
 from shapelysmooth import taubin_smooth
 
 
@@ -334,19 +332,6 @@ def smoothingFunc(geom, smoothParams):
                 factor=smoothParams.strength, mu=-smoothParams.strength)
 
     return smoothedShapelyGeom
-
-
-def plotGeom(geom):
-    """
-    Purely for testing purposes. Does a simple plot of the given geometry, using matplotlib
-    graphics (i.e. requires pyplot.show() or equivalent to be called afterwards).
-    """
-    shapelyGeom = shapely.wkb.loads(bytes(geom.ExportToIsoWkb()))
-    geom_type = shapelyGeom.geom_type
-    if geom_type == "Polygon":
-        shapely.plotting.plot_polygon(shapelyGeom)
-    elif geom_type == "LineString":
-        shapely.plotting.plot_line(shapelyGeom)
 
 
 def getOuterRing(geom):
