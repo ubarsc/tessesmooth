@@ -49,6 +49,13 @@ def getCmdargs():
         print(__version__)
         sys.exit()
 
+    if cmdargs.infile is None:
+        print("--infile is required")
+        sys.exit()
+    if cmdargs.outfile is None:
+        print("--outfile is required")
+        sys.exit()
+
     return cmdargs
 
 
