@@ -56,8 +56,5 @@ There are a small number of topological oddities which the program does not curr
 
 There are routinely some polygons for which the initial smoothing will fail, due to induced self-crossing events. Most of these will be dealt with automatically, resulting in slightly weaker smoothing for the relevent line segments. However, the following two situations are not automatically repaired. I do not know if these situations will ever arise, but if they do, the code will not deal with them as well as one might hope.
 
-### Adjacent Polygon Failures
-If two adjacent polygons both create self-crossings between pairs of segments, the repair mechanisms will not cope with finding reduced smoothing parameters for both polygons at once (to make the shared segments match). This event is checked for, and the affected polygons will be left empty, and a warning message printed to stdout.
-
-### Separated Polygon Failures
-If two non-adjacent polygons have self-crossing failures, and are both neighbours of a single successful polygon, then the re-smoothed versions will not necessarily match at their boundaries, and there could be some small gaps and/or overlaps introduced. The program would not detect this condition, and would write the output wth the gaps/overlaps included.
+ 1. **Adjacent Polygon Failures**. If two adjacent polygons both create self-crossings between pairs of segments, the repair mechanisms will not cope with finding reduced smoothing parameters for both polygons at once (to make the shared segments match). This event is checked for, and the affected polygons will be left empty, and a warning message printed to stdout.
+ 2. **Separated Polygon Failures**. If two non-adjacent polygons have self-crossing failures, and are both neighbours of a single successful polygon, then the re-smoothed versions will not necessarily match at their boundaries, and there could be some small gaps and/or overlaps introduced. The program would not detect this condition, and would write the output wth the gaps/overlaps included.
