@@ -5,13 +5,17 @@ gaps or overlaps in the input, there will be none in the output.
 
 It is aimed at the polygon vectors produced by image segmentation. Such polygons are typically
 contiguous (i.e. no gaps or overlaps), but if created directly from the segmented imagery,
-they also typically include all the corners and staircase effects of the individual pixels. In some contexts this is undesirable, and so one may wish to smooth the polygons. However, if each polygon is smoothed independently, then many gaps and overlaps between polygons are introduced. This program smoothes the boundaries between polygons, and reconstructs the polygons from those smoothed line segments.
+they also typically include all the corners and staircase effects of the individual pixels.
+In some contexts this is undesirable, and so one may wish to smooth the polygons. However, if
+each polygon is smoothed independently, this introduces many gaps and overlaps between polygons.
+This program smoothes the boundaries between polygons, and reconstructs the polygons from those
+smoothed line segments.
 
 The result is, of course, an approximation of the input. If one requires strict fidelity to the original data, one should not be smoothing it.
 
 ## The Name
 In mathematics, a tesselation (in 2 dimensions) is a covering of the plane with arbitrary planar shapes that contains no gaps or overlaps (see [Tesselation](https://en.wikipedia.org/wiki/Tessellation)).
-The name `tessesmooth` is a [blend word](https://en.wikipedia.org/wiki/Portmanteau), describing what the program does.
+The name `tessesmooth` is a [portmanteau word](https://en.wikipedia.org/wiki/Portmanteau), describing what the program does.
 
 ## File Formats
 The input and output files are read/written using GDAL/OGR. Reading the input files makes heavy use of spatial indexing, in order to efficiently find neighbouring polygons, so performance on large files may suffer if the input file does not include a spatial index. The GeoPackage format (GPKG) is highly recommended.
