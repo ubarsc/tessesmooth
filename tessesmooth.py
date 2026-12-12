@@ -3,6 +3,7 @@
 A proof-of-concept for a polygon smoothing algorithm
 
 """
+import sys
 import os
 import argparse
 import copy
@@ -18,6 +19,9 @@ from shapelysmooth import taubin_smooth
 ogr.UseExceptions()
 
 
+__version__ = "0.9.0"
+
+
 def getCmdargs():
     """
     Get command line arguments
@@ -26,8 +30,8 @@ def getCmdargs():
         Re-create the given polygon vector file, but with the polygons smoothed. Uses
         the 'taubin_smooth' function from the 'shapelysmooth' package to do the smoothing.
         """)
-    p.add_argument("--infile", required=True, help="Input polygon vector file to be smoothed")
-    p.add_argument("--outfile", required=True, help="Output smoothed polygon vector file")
+    p.add_argument("--infile", help="Input polygon vector file to be smoothed")
+    p.add_argument("--outfile", help="Output smoothed polygon vector file")
     p.add_argument("--numiter", type=int, default=2,
         help="Number of smoothing iterations (default=%(default)s)")
     p.add_argument("--strength", type=float, default=0.4,
@@ -37,7 +41,13 @@ def getCmdargs():
             "from infile to outfile"))
     p.add_argument("--nosmooth", default=False, action="store_true",
         help="For testing only. Decompose and re-build polygons, but without smoothing")
+    p.add_argument("--version", default=False, action="store_true",
+        help="Print version number")
     cmdargs = p.parse_args()
+
+    if cmdargs.version:
+        print(__version__)
+        sys.exit()
 
     return cmdargs
 
