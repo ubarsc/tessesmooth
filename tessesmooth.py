@@ -33,7 +33,7 @@ def getCmdargs():
         "Currently must be a GPKG file (extension '.gpkg')"))
     p.add_argument("--numiter", type=int, default=2,
         help="Number of smoothing iterations (default=%(default)s)")
-    p.add_argument("--strength", type=float, default=0.4,
+    p.add_argument("--strength", type=float, default=0.3,
         help="Strength of smoothing at each iteration (0 < strength < 1) (default=%(default)s)")
     p.add_argument("--omitattributes", default=False, action="store_true",
         help=("Omit attributes from output. Default will copy all attributes " +
@@ -325,7 +325,7 @@ def smoothingFunc(geom, smoothParams):
     else:
         # Use Taubin smoothing, with the given parameters
         smoothedShapelyGeom = taubin_smooth(geom, steps=smoothParams.numiter,
-            factor=smoothParams.strength, mu=-smoothParams.strength)
+            factor=smoothParams.strength, mu=0)
         while not smoothedShapelyGeom.is_simple:
             smoothParams = smoothParams.reduceSmoothing()
             smoothedShapelyGeom = taubin_smooth(geom, steps=smoothParams.numiter,
